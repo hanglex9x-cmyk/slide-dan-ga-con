@@ -86,11 +86,17 @@ h1,h2{margin:0;line-height:1.12;font-weight:900;letter-spacing:.01em}
 .farm-slide{padding:1.8cqh 4.5cqw 10.5cqh;justify-content:flex-start}
 .farm-slide .ask{font-size:2.6cqw;padding:1cqh 2.4cqw}
 .farm-photo{width:min(100%,114cqh);aspect-ratio:16/9;margin:1.2cqh auto 0;flex:none}
-.farm-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2cqw;
-  width:min(100%,114cqh);margin:1.2cqh auto 0}
-.farm-chips .chip{flex-direction:row;justify-content:center;gap:.5cqw;padding:.7cqh .5cqw;overflow:hidden}
-.farm-chips .chip .emo{font-size:3.3cqw;filter:drop-shadow(0 .5cqh .4cqh rgba(90,60,10,.3))}
-.farm-chips .chip b{font-size:2cqw;white-space:nowrap}
+/* name chips: a wide row of roomy pills so icon + label always sit
+   fully INSIDE the pill, centred, with clear padding on both sides —
+   never touching the edge, never clipped. No overflow:hidden here:
+   the hopping emoji must not be cut by the pill either. */
+.farm-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1cqw;
+  width:min(100%,152cqh);margin:1.2cqh auto 0}
+.farm-chips .chip{flex-direction:row;justify-content:center;align-items:center;
+  gap:.7cqw;padding:1cqh 1.2cqw;overflow:visible;border-radius:999px;min-width:0}
+.farm-chips .chip .emo{font-size:2.7cqw;line-height:1;flex:none;
+  filter:drop-shadow(0 .5cqh .4cqh rgba(90,60,10,.3))}
+.farm-chips .chip b{font-size:1.95cqw;line-height:1.15;white-space:nowrap;flex:none}
 /* each farm animal moves its own way, big and clear for 3-4 year olds */
 .farm-chips .emo.a-pig{animation:hop .9s ease-in-out infinite}
 .farm-chips .emo.a-cow{animation:sway 1.6s ease-in-out infinite;animation-delay:-.3s}
@@ -104,8 +110,8 @@ h1,h2{margin:0;line-height:1.12;font-weight:900;letter-spacing:.01em}
 @keyframes peck{0%,55%,100%{transform:rotate(0) translateY(0)}70%{transform:rotate(16deg) translateY(.6cqh)}85%{transform:rotate(-6deg) translateY(-.6cqh)}}
 /* the animal whose name is revealed bounces hard */
 .farm-chips .chip.on.wiggle{animation:bigBounce .85s cubic-bezier(.2,1.6,.35,1)}
-@keyframes bigBounce{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-3.4cqh) scale(1.14) rotate(-3deg)}
-  55%{transform:translateY(0) scale(1.06,.92)}75%{transform:translateY(-1.6cqh) scale(1.08) rotate(3deg)}100%{transform:none}}
+@keyframes bigBounce{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-2.6cqh) scale(1.07) rotate(-3deg)}
+  55%{transform:translateY(0) scale(1.03,.95)}75%{transform:translateY(-1.2cqh) scale(1.05) rotate(3deg)}100%{transform:none}}
 /* final slide: chicks dancing to the music, clear of the big chick picture */
 .final-dancers{position:absolute;right:4cqw;bottom:12.5cqh;z-index:3;display:flex;gap:1.2cqw;pointer-events:none}
 .final-dancers span{font-size:5.2cqw;line-height:1;filter:drop-shadow(0 .8cqh .6cqh rgba(60,90,20,.35));
@@ -141,8 +147,8 @@ h1,h2{margin:0;line-height:1.12;font-weight:900;letter-spacing:.01em}
 .cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,60,110,.05),rgba(20,60,110,0) 35%,rgba(30,70,20,0) 70%)}
 /* title sits top-right over the scenery so the hen/chicks stay fully visible */
 .cover .cover-box{position:relative;z-index:2;margin:3.5cqh 3.5cqw auto auto;max-width:54cqw;text-align:center}
-.cover .kicker{font-size:1.45cqw;letter-spacing:.05em;white-space:nowrap}
-.cover h1{font-size:6.8cqw;white-space:nowrap;line-height:1.22;padding-bottom:.12em;color:#e65100;text-shadow:.35cqw .35cqw 0 #ffe082,-.15cqw -.15cqw 0 #fff}
+.cover .kicker{font-size:1.45cqw;letter-spacing:.05em;line-height:1.35}
+.cover h1{font-size:6.2cqw;line-height:1.22;padding-bottom:.12em;color:#e65100;text-shadow:.35cqw .35cqw 0 #ffe082,-.15cqw -.15cqw 0 #fff}
 .cover .meta{margin-top:2cqh;display:flex;gap:1.2cqw;justify-content:flex-end;flex-wrap:wrap}
 .cover .meta span{background:rgba(255,255,255,.94);border-radius:999px;padding:.9cqh 2cqw;
   font-size:2.3cqw;font-weight:800;color:#14532d;box-shadow:0 .8cqh 0 rgba(90,160,60,.35)}
@@ -270,6 +276,21 @@ h1,h2{margin:0;line-height:1.12;font-weight:900;letter-spacing:.01em}
 @keyframes cardIn{from{opacity:0;transform:translateY(4.5cqh) scale(.65) rotate(-7deg)}to{opacity:1;transform:none}}
 .slide.active .card.game .emo{animation:dance 1.3s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
 .ctl.sound-off{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+/* ---- text always stays inside its box, on every slide ----
+   Boxes cap at their column width and words wrap inside them;
+   grid children may shrink instead of pushing text past the edge. */
+.ask,.explain,.line,.title-bubble,.card,.chip,.cover .meta span{max-width:100%;overflow-wrap:break-word}
+.card b,.card small{overflow-wrap:break-word;line-height:1.2}
+.cards>*,.poem-full>*,.split>*,.farm-chips>*,.eggs>*{min-width:0}
+.card b{font-size:2.55cqw}
+.cards.c4 .card .emo{font-size:4.4cqw}
+.split .line{font-size:3.7cqw}
+.split .explain{font-size:2.45cqw}
+.ctl{white-space:nowrap;flex:none}
+.page-num{flex:none}
+@media (orientation:landscape) and (max-width:640px){
+  .hint{display:none}
+}
 @media (orientation:portrait) and (max-width:700px){
   body{align-items:flex-start;padding-top:8dvh}
   .controls{top:calc(100% + 16px);bottom:auto;background:none;padding:0 3vw;flex-wrap:wrap;justify-content:center}
@@ -355,7 +376,7 @@ h1,h2{margin:0;line-height:1.12;font-weight:900;letter-spacing:.01em}
     <div class="stack">
       <div class="title-bubble">
         <div class="kicker">Bài thơ</div>
-        <h2 style="font-size:5.7cqw;color:#e65100;white-space:nowrap">Đàn gà con</h2>
+        <h2 style="font-size:5.4cqw;color:#e65100">Đàn gà con</h2>
         <div class="sub">Nhà thơ Phạm Hổ</div>
       </div>
       <span class="ask" data-step>👂 Cô đọc lần 1<br>Các con lắng nghe nhé!</span>
@@ -504,7 +525,7 @@ h1,h2{margin:0;line-height:1.12;font-weight:900;letter-spacing:.01em}
   <div class="cover-box">
     <div class="title-bubble">
       <div class="kicker">🎵 Vận động theo nhạc</div>
-      <h1 style="font-size:4.3cqw;white-space:nowrap">Bài hát “Đàn gà con”</h1>
+      <h1 style="font-size:4cqw">Bài hát “Đàn gà con”</h1>
       <div class="sub">Cùng đứng lên múa nào! 🐥💃🕺</div>
     </div>
     <div class="meta" data-step data-fx="notes">
